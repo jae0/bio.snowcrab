@@ -30,7 +30,7 @@ message("FIXE ME::: deprecated libs, use sf/stars")
 
 
   for (i in 1:length(cfas)){
-    name = names[i]
+    name = names(cfas)[i]
     print(name)
     print(cfas[i])
     p = Polygon(cfas[i])
@@ -40,7 +40,7 @@ message("FIXE ME::: deprecated libs, use sf/stars")
     plot(coast, col='lightgrey', add=TRUE)
     df = data.frame(id=getSpPPolygonsIDSlots(sp))
     sdf = SpatialPolygonsDataFrame(sp, data=df)
-    writeOGR(sdf, ".", name,"ESRI Shapefile", overwrite=TRUE)
+    sf::st_write(sf::st_as_sf(sdf), file.path(".", paste0(name, ".shp")), delete_dsn=TRUE, quiet=TRUE)
   }
 
   cfa23.p = Polygon(cfa23)
@@ -48,9 +48,9 @@ message("FIXE ME::: deprecated libs, use sf/stars")
   cfa23.sp = SpatialPolygons(list(cfa23.p2))
   df<- data.frame(id=getSpPPolygonsIDSlots(cfa23.sp))
   cfa23.df = SpatialPolygonsDataFrame(cfa23.sp, data=df)
-  writeOGR(cfa23.df, ".", "CFA23", "ESRI Shapefile")
+  sf::st_write(sf::st_as_sf(cfa23.df), file.path(".", "CFA23.shp"), delete_dsn=TRUE, quiet=TRUE)
 
-  plot(spcfa23)
+  plot(cfa23.sp)
   plot(coast, col='lightgrey', add=TRUE)
 
 }

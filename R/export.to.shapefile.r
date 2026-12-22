@@ -13,8 +13,7 @@ export.to.shapefile = function( inp, out=path.expand( file.path("~", "tmp") ), f
   proj4string(sdf.set) <- CRS( proj )
   shpdir = out
   dir.create ( shpdir, recursive=TRUE, showWarnings=FALSE)
-  setwd(shpdir)
-  writeOGR(sdf.set, ".", fn, driver="ESRI Shapefile", overwrite=T)
+  sf::st_write(sf::st_as_sf(sdf.set), file.path(shpdir, paste0(fn, ".shp")), delete_dsn=TRUE, quiet=TRUE)
   return ( paste(fn, "shapefile created at", shpdir, sep=" "))
 }
 

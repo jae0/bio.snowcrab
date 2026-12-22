@@ -75,7 +75,7 @@
         fn = file.path( savedir, paste("size.freq", reg, y, "png", sep=".") )
       #  Cairo( file=fn, type="png", bg="white",  units="in", width=6, height=4, pointsize=50, dpi=300 )
 
-        png( file=fn,units='in', width=15, height=12, pointsize=20, res=144, type='cairo')
+        png( filename=fn,units='in', width=15, height=12, pointsize=20, res=144, type='cairo')
         # pdf(file=fn, width=6, height=5, bg='white')
  
            barplot( toplot[c(5:1),], space=0, names.arg=breaks[-1], lwd=4, col=color_map, cex.names=2, cex.axis=2,

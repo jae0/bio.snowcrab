@@ -61,28 +61,32 @@ create_size_frequencies_single = function(
    # par(oma=c(6, 6, 6, 1)) # outer margins default:  c(0, 1, 0, 1)'c(bottom, left, top, right)'
    # par(mar=c(0.2, 0.4, 0.4, 1.2))
     M = copy(M0)
-    M$Y = M[,..yvar]
+    M$Y = M[[yvar]]
 
     yranges = M[, .(ymax=sum(Y, na.rm=TRUE)), by=.(auid, year, sex, cwd)]
     yran = yranges[, .(yx=max(ymax, na.rm=TRUE)), by=.(auid, sex) ]
-    
-    # cols = c("blue3", "darkslategray1")
-    M$cw = as.numeric( as.character(M$cwd))
-    M = M[ cw < xspan[2] & cw > xspan[1], ]
 
-    M$cwd = factor( M$cw )
+    # Restrict to the plotted sex before constructing x-axis bins
+    M$cw = as.numeric( as.character(M$cwd) )
+    M = M[ sex == sex_code & cw < xspan[2] & cw > xspan[1], ]
 
-    # xaxis values and indices:
-    rn = as.numeric( as.character(levels(M$cwd) ))
+    # xaxis values derived from the actual plotted bins for this sex
+    rn = sort( unique( M$cw ) )
+    expected_rn = discretize_data( span=xspan )
+    if (length(rn) != length(expected_rn) ||
+        max(abs(rn - expected_rn)) > 1e-3) {
+      warning(
+        "Cached size_distributions bins for ", sx,
+        " do not match xspan = c(", paste(xspan, collapse=", "),
+        "). Regenerate with size_distributions(..., toget='crude', redo=TRUE)."
+      )
+    }
 
-    rl = length(rn)
-    rni = 1:rl
+    M$cwd = factor( M$cw, levels=rn )
 
-    # for printing labels
-    rj = 1:length(xlabs)
-
-    rj = rj[seq(Mdelta, length(rj), Mdelta)]
-    xlabs = xlabs[seq(Mdelta, length(xlabs), Mdelta)]
+    # for printing labels (indexed against actual bin vector rn)
+    rj = seq(Mdelta, length(rn), by=Mdelta)
+    xlabs = rn[rj]
 
     for (a in 1:maus[["n"]]) {
 
@@ -111,40 +115,39 @@ create_size_frequencies_single = function(
           )
           toplot$cwd = as.numeric(as.character( toplot$cwd  ))
           toplot = toplot[ data.table(cwd=rn), on="cwd"]
-#            toplot[  is.na(.(0)), "0" ] = 0
-      } 
+          for (col_nm in c("0", "1")) {
+            if (!col_nm %in% names(toplot)) toplot[[col_nm]] = 0
+            toplot[ is.na(get(col_nm)), (col_nm) := 0 ]
+          }
+      }
 
-      if ( a==3 & yr %in% as.character(c(1998:2000)) ) {
+      if ( a==3 && yr %in% as.character(c(1998:2000)) ) {
           skip_plot = TRUE
-      } 
-      
+      }
+
       axes = TRUE
       if (skip_plot)  axes=FALSE
-      
+
       axisnames = TRUE  # last row
 
-      barplot( t( toplot[, c("1", "0")] ), 
-          space=0L, axisnames=axisnames, ylim=ylim, axes=axes, col=cols, 
-          xpd=FALSE, lwd=0.001, las=1,  
+      mids = as.numeric( barplot( t( toplot[, c("1", "0")] ),
+          space=0L, axisnames=axisnames, ylim=ylim, axes=axes, col=cols,
+          xpd=FALSE, lwd=0.001, las=1,
           xaxt="n", cex.axis=pcex, cex.names=pcex, axis.lty=1
-      )
+      ) )
 
-      # last row labels
-      axis(1, at =rj, labels=round(xlabs,0) )
-      # mtext(maus[["labels"]][a], side=3, line=0, cex=pcex  ) 
-      
-      # text( length(rn)*0.9, ylim[2]*2/3, yr, cex=pcex )
+      # align last row labels with actual bar centers
+      if (length(rj) > 0) {
+        axis(1, at=mids[rj], labels=round(xlabs, 0) )
+      }
 
       if (!skip_plot) {
-          if (sx=="female") {
-              l = max(which(rn<55)) 
-              abline( v=l, lwd=1.5, lty="dotted", col="gray" )
-          }  
-          if (sx=="male") {
-              l = max(which(rn<95)) 
-              abline( v=l, lwd=1.5, lty="dotted", col="gray" )
-          }  
-          axis(2, las=2, cex=pcex*0.75) 
+          ref_cw = switch( sx, female = 55, male = 95 )
+          if (!is.null(ref_cw) && ref_cw >= min(rn) && ref_cw <= max(rn)) {
+              l = approx( x=rn, y=mids, xout=ref_cw )$y
+              abline( v=l, lwd=1.5, lty="dotted", col="gray40" )
+          }
+          axis(2, las=2, cex=pcex*0.75)
       }  
 
       mtext("Carapace width (mm) / Largeur de la carapace (mm) ", side=1, line=2.5, cex=pcex)

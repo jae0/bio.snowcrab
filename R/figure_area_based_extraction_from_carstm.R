@@ -159,7 +159,7 @@ figure_area_based_extraction_from_carstm = function( DS="temperature", year.asse
       
       fn = file.path(basedir, "temperature_bottom.png"  ) 
       print(fn)
-      png( file=fn,  width=1000, height=800, pointsize=10, res=192 )
+      png( filename=fn,  width=1000, height=800, pointsize=10, res=192 )
 
         yran = c( 1, 10 )
         yrs = params$temperature$yrs
@@ -238,7 +238,7 @@ figure_area_based_extraction_from_carstm = function( DS="temperature", year.asse
       
       fn = file.path(basedir, "temperature_bottom_full.png"  ) 
       print(fn)
-      png( file=fn,  width=1000, height=800, pointsize=10, res=192 )
+      png( filename=fn,  width=1000, height=800, pointsize=10, res=192 )
 
         yran = c( 1, 10 )
         yrs = params$temperature$yrs

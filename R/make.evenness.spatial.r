@@ -48,7 +48,6 @@ make.evenness.spatial = function( distance=50 ) {
       	i = which( dj$uid == sets[s] )
       dji = dj[i,]
       coord0 = dji[1,loc]  # focal pt
-      browser()
       d.ss = which( geodist(
         point=coord0, locations=dj[,loc], method="vincenty") <= distance
       )

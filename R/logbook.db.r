@@ -505,7 +505,7 @@
       fn1 = file.path(  project.datadirectory("bio.snowcrab"), "data", "logbook", "fishing.grounds.global.rds")
       fn2 = file.path(  project.datadirectory("bio.snowcrab"), "data", "logbook", "fishing.grounds.annual.rds")
 
-      if (DS=="fishing.grounds.global" | DS=="fishing.grounds" ) {
+      if (DS=="fishing.grounds.global" || DS=="fishing.grounds" ) {
         fg = read_write_fast( fn1 )
         return (fg)
       }
@@ -1002,7 +1002,7 @@
     i =  which(!is.finite(M$z))
     j =  which(!is.finite(M$t)) 
 
-    if (length(j)>0 | length(i)>0) {
+    if (length(j)>0 || length(i)>0) {
       warning( "Some areal units that have no information on key covariates ... you will need to drop these and do a sppoly/nb reduction with areal_units_neighbourhood_reset() :")
           print( "Missing depths:")
       print(unique(M$AUID[i]) )

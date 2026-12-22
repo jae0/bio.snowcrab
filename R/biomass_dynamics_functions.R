@@ -120,7 +120,7 @@ prepare_fishery_model_data = function(
     yeartransition = 0
   )
 
-  if (aulab == "cfanorth" | aulab == "cfasouth") {
+  if (aulab == "cfanorth" || aulab == "cfasouth") {
     xxyy = which(PM$yrs == 2004)
     if (length(xxyy) > 0) {
       PM$yeartransition = xxyy[1]
@@ -641,6 +641,15 @@ sample_priors_nimble = function(
   model_type = match.arg(model_type)
   PM = setup$PM
 
+  rtrunclnorm = function(n, meanlog, sdlog, lower = 0.0, upper = Inf) {
+    res = numeric(0)
+    while (length(res) < n) {
+      s = rlnorm(n * 2, meanlog, sdlog)
+      res = c(res, s[s > lower & s < upper])
+    }
+    return(res[1:n])
+  }
+
   if (model_type == "gaussian") {
     rtruncnorm = function(n, mean, sd, lower = 0.01) {
       res = numeric(0)
@@ -660,14 +669,6 @@ sample_priors_nimble = function(
     )
 
   } else if (model_type == "lognormal") {
-    rtrunclnorm = function(n, meanlog, sdlog, lower = 0.01, upper = Inf) {
-      res = numeric(0)
-      while (length(res) < n) {
-        s = rlnorm(n * 2, meanlog, sdlog)
-        res = c(res, s[s > lower & s < upper])
-      }
-      return(res[1:n])
-    }
 
     K_p = get_lognorm_params(PM$K[1], PM$K[2])
     r_p = get_lognorm_params(PM$r[1], PM$r[2])
@@ -684,14 +685,6 @@ sample_priors_nimble = function(
     )
 
   } else if (model_type == "delay_difference") {
-    rtrunclnorm = function(n, meanlog, sdlog, lower = 0.0, upper = Inf) {
-      res = numeric(0)
-      while (length(res) < n) {
-        s = rlnorm(n * 2, meanlog, sdlog)
-        res = c(res, s[s > lower & s < upper])
-      }
-      return(res[1:n])
-    }
 
     K_p = get_lognorm_params(PM$K[1], PM$K[2])
     q1_p = get_lognorm_params(PM$q1[1], PM$q1[2])

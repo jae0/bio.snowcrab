@@ -1357,9 +1357,9 @@ snowcrab.db = function( DS, p=NULL, yrs=NULL, fn_root=project.datadirectory("bio
 
       if ( "logbook" %in% p$selection$survey$data.source ) {
 
-        if (p$selection$biologicals$sex == 0 &
-            p$selection$biologicals$mat == 1 &
-            min(p$selection$biologicals$len) >= 95/10 &
+        if (p$selection$biologicals$sex == 0 &&
+            p$selection$biologicals$mat == 1 &&
+            min(p$selection$biologicals$len) >= 95/10 &&
             max(p$selection$biologicals$len) <= 200/10
         ) {
           # add commerical fishery data --
@@ -1575,7 +1575,7 @@ snowcrab.db = function( DS, p=NULL, yrs=NULL, fn_root=project.datadirectory("bio
     i =  which(!is.finite(M$z))
     j =  which(!is.finite(M$t)) 
 
-    if (length(j)>0 | length(i)>0) {
+    if (length(j)>0 || length(i)>0) {
       warning( "Some areal units that have no information on key covariates ... you will need to drop these and do a sppoly/nb reduction with areal_units_neighbourhood_reset() :")
           print( "Missing depths:")
       print(unique(M$AUID[i]) )

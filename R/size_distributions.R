@@ -21,8 +21,8 @@ size_distributions = function(
     if (is.null(span)) {
         span = function( sexid) {
             switch(sexid,
-                male   = c( 5, 155, 40),
-                female = c( 5, 95,  40)
+                male   = c( 5, 155, 50),
+                female = c( 5,  95, 30)
             )
         }
     }
@@ -186,10 +186,14 @@ size_distributions = function(
         Z$auid = as.factor(Z$auid)
         Z$cwd = as.factor(Z$cwd)
 
-        # merge zeros here so we do not have to store the massive intermediary file
-        # CJ required to get zero counts dim(N) # 171624960    
-        Z = Z[ CJ( auid, year, sex, mat, cwd, sid, unique=TRUE ), 
+        # merge zeros within each sex so male and female bins do not cross
+        Z_list = lapply( unique( as.character(Z$sex) ), function(sx_code) {
+            zx = Z[ sex == sx_code ]
+            zx$cwd = droplevels( zx$cwd )
+            zx[ CJ( auid, year, sex, mat, cwd, sid, unique=TRUE ),
                 on=.( auid, year, sex, mat, cwd, sid ) ]
+        } )
+        Z = rbindlist( Z_list, use.names=TRUE )
         Z[ !is.finite(N),   "N"] = 0
         Z[ !is.finite(mass), "mass"] = 0 
         Z[ !is.finite(sa), "sa"] = 1 #dummy value

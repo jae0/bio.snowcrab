@@ -14,7 +14,7 @@
           Mdate = gsub( "^start\\ time\\ =", "", header[lineno])
           Mdate = gsub( "^[[:space:]]{1,}", "", Mdate) # empty space at beginning
           Mdate = gsub( "[[:space:]]{1,}", " ", Mdate) # multiple spaces into one space
-          y =  matrix(unlist(strsplit(Mdate, " ")), nco=4, byrow=T)
+          y =  matrix(unlist(strsplit(Mdate, " ")), ncol=4, byrow=T)
           dstring = paste(y[1], y[2], y[3], sep=" ")
           tstring = y[4]
           out = lubridate::parse_date_time( paste(dstring, tstring ), orders="d b y H:M:S" ) # b = mon, in POSIXct

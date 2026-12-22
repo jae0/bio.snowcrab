@@ -34,11 +34,11 @@
       #Temperature now available on Marport Sensors
  
       yr = as.numeric(unlist(strsplit(fn, "/"))[grep("archive", unlist(strsplit(fn, "/")))+1])
-      if(nc0 == 14 & yr>2020){
+      if(nc0 == 14 && yr>2020){
         temperature = netmind[,13] 
       }
       else{
-        if ( nc0 == 14 & as.numeric(netmind[1,1])<130000) {
+        if ( nc0 == 14 && as.numeric(netmind[1,1])<130000) {
           # a few files have wing spread as well
           # more modern data have 13 columns 2000 +
           netmind[,13] = NULL
@@ -69,7 +69,7 @@
         }
       }
 
-      if ( nc0==12 | length(deepest.point) == 0 ) deepest.point = round( nrow(netmind) / 2 )
+      if ( nc0==12 || length(deepest.point) == 0 ) deepest.point = round( nrow(netmind) / 2 )
 
       netmind$lon = - (netmind$lon.deg + (netmind$lon.min / 60) )
       netmind$lat =    netmind$lat.deg + (netmind$lat.min / 60)

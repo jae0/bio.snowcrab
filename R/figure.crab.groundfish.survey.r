@@ -77,7 +77,6 @@ ooi = oi[oi$cfa==l,]
      fn = file.path( outdir, paste( "groundfish.snowcrab.survey.species.one.axis",species,l, "png", sep="." ) )
 
     plot.new()
-    browser()
     panel.ci <- function(x, y, ly, uy, subscripts, pch = 20, col=c('black','red'), ...)   {
         x <- as.numeric(x)
         y <- as.numeric(y)
@@ -86,7 +85,7 @@ ooi = oi[oi$cfa==l,]
         panel.arrows(x, ly, x, uy, col = col,
                  length = 0.25, unit = "native",
                  angle=90,code=3)
-        panel.xyplot(x, y, pch = pch, col= col,, ...)
+        panel.xyplot(x, y, pch = pch, col = col, ...)
         }
 xyplot(mean ~ yr,
         groups=grp,

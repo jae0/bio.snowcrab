@@ -24,7 +24,7 @@ This document is the roadmap of the full snow crab assessment. It is a nearly li
 ```r
 
 require(aegis)  # basic helper tools
-require(terra) # function "geom" in snowcrab_parameters() .. remove it?
+require(terra) # function "geom" in snowcrab_parameters() .. remove 6t?
 
 year.assessment = 2025  # change this as appropriate
 
@@ -398,27 +398,25 @@ snowcrab.timeseries.db( DS="biologicals.redo", p=p, mau="subarea" )
 
 End of core snow crab data assimilation.
 
-#### Size-frequency 
+#### Size-frequency outdir_survey_sizefreq = file.path( p$annual.results, "figures", "size.freq", "carapacecondition" ) 
 
+figure.sizefreq.carapacecondition( 
+  X = snowcrab.db( p=p, DS="det.georeferenced" ), 
+  cwbr=4, 
+  vbar=95, 
+  mau="region", 
+  outdir= outdir_survey_sizefreq 
+)  
 
-Size frequency of carapace condition of at-sea-observed data
+figure.sizefreq.carapacecondition( 
+  X = snowcrab.db( p=p, DS="det.georeferenced" ), 
+  cwbr=4, 
+  vbar=95, 
+  mau="subarea", 
+  outdir=outdir_survey_sizefreq  
+)  
 
-```r
-
-outdir_obs_sizefreq = file.path( p$annual.results, "figures", "size.freq", "observer") 
-
-figure.observed.size.freq( mau="region", years="all",  outdir=outdir_obs_sizefreq )
-
-figure.observed.size.freq( mau="subarea", years="all",  outdir=outdir_obs_sizefreq )
- 
-
-```
-
-
-Size frequency of **mature male** fraction from survey
-
-```r
-outdir_survey_sizefreq = file.path( p$annual.results, "figures", "size.freq", "carapacecondition" ) 
+izefreq = file.path( p$annual.results, "figures", "size.freq", "carapacecondition" ) 
 
 figure.sizefreq.carapacecondition( 
   X = snowcrab.db( p=p, DS="det.georeferenced" ), 
