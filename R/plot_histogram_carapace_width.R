@@ -87,8 +87,12 @@ plot_histogram_carapace_width = function(
     # xaxis values derived from the actual plotted bins for this sex
     rn = sort( unique( M$cw ) )
     expected_rn = discretize_data( span=xspan )
-    if (length(rn) != length(expected_rn) ||
-        max(abs(rn - expected_rn)) > 1e-3) {
+    bins_match = all( vapply(
+        rn,
+        function(v) any( abs(v - expected_rn) <= 1e-3 ),
+        logical(1)
+    ) )
+    if (!bins_match) {
         warning(
             "Cached size_distributions bins for ", plot_sex,
             " do not match xspan = c(", paste(xspan, collapse=", "),
